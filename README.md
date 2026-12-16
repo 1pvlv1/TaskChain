@@ -1,91 +1,174 @@
-# 🏗 Scaffold-ETH 2
+# TaskChain
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+### Decentralized Task Management Application
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+**Create tasks. Assign responsibilities. Track progress on the blockchain.**
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+TaskChain is a decentralized application (DApp) built on Ethereum that allows users to create tasks, assign executors, track completion status, and manage responsibilities through smart contracts.
 
-⚙️ Built using NextJS, RainbowKit, Foundry/Hardhat, Wagmi, Viem, and Typescript.
+The application uses blockchain technology to provide transparent and verifiable task management without relying on a centralized database.
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+---
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+## Features
 
-## Requirements
+- **Task Creation** — Create tasks with a title and description.
+- **Task Assignment** — Assign tasks to other users using their Ethereum wallet addresses.
+- **Status Management** — Executors can mark their assigned tasks as completed or pending.
+- **Access Control** — Only task authors can delete tasks, and only assigned executors can change their status.
+- **Task Deletion** — Delete tasks using logical deletion while preserving blockchain records.
+- **Task Filtering** — Filter tasks by all, active, and completed statuses.
+- **Statistics** — View the total number of tasks, active tasks, and completed tasks.
+- **Wallet Integration** — Connect your MetaMask wallet to interact with the application.
 
-Before you begin, you need to install the following tools:
+---
 
-- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+## Tech Stack
 
-## Quickstart
+| Technology | Purpose |
+|---|---|
+| Solidity | Smart contract development |
+| Hardhat | Smart contract compilation, deployment, and testing |
+| Scaffold-ETH 2 | Development framework |
+| React | User interface |
+| Next.js | Frontend framework |
+| TypeScript | Application logic |
+| MetaMask | Wallet connection and transaction signing |
 
-To get started with Scaffold-ETH 2, follow the steps below:
+---
 
-1. Install the latest version of Scaffold-ETH 2
+## How It Works
 
+TaskChain uses a role-based approach to task management.
+
+Each task has two main participants:
+
+- **Author** — Creates the task and can delete it.
+- **Executor** — Receives the task and can change its completion status.
+
+A user can be an author in one task and an executor in another.
+
+All task operations are processed through the smart contract. Changes to task data require blockchain transactions, which are signed using the user's connected wallet.
+
+Deleted tasks are marked as deleted rather than physically removed from blockchain storage.
+
+---
+
+## Project Structure
+
+```text
+scaffold-eth-2/
+├── packages/
+│   ├── hardhat/
+│   │   ├── contracts/
+│   │   │   └── TaskChain.sol
+│   │   ├── deploy/
+│   │   │   └── 01_deploy_task_chain.ts
+│   │   └── test/
+│   │       └── TaskChain.ts
+│   │
+│   └── nextjs/
+│       ├── app/
+│       │   ├── tasks/
+│       │   │   └── page.tsx
+│       │   └── page.tsx
+│       └── contracts/
+│           └── deployedContracts.ts
 ```
-npx create-eth@latest
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- Yarn
+- MetaMask browser extension
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/1pvlv1/TaskChain.git
+cd TaskChain
 ```
 
-This command will install all the necessary packages and dependencies, so it might take a while.
+Install dependencies:
 
-> [!NOTE]
-> You can also initialize your project with one of our extensions to add specific features or starter-kits. Learn more in our [extensions documentation](https://docs.scaffoldeth.io/extensions/).
-
-2. Run a local network in the first terminal:
-
+```bash
+yarn install
 ```
+
+### Run the Local Blockchain
+
+Start the local Ethereum development network:
+
+```bash
 yarn chain
 ```
 
-This command starts a local Ethereum network that runs on your local machine and can be used for testing and development. Learn how to [customize your network configuration](https://docs.scaffoldeth.io/quick-start/environment#1-initialize-a-local-blockchain).
+### Deploy Smart Contracts
 
-3. On a second terminal, deploy the test contract:
+In a separate terminal, deploy the contracts:
 
-```
+```bash
 yarn deploy
 ```
 
-This command deploys a test smart contract to the local network. You can find more information about how to customize your contract and deployment script in our [documentation](https://docs.scaffoldeth.io/quick-start/environment#2-deploy-your-smart-contract).
+### Start the Frontend
 
-4. On a third terminal, start your NextJS app:
+In another terminal, start the application:
 
-```
+```bash
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Open the application in your browser:
 
-**What's next**:
+```text
+http://localhost:3000/tasks
+```
 
-Visit the [What's next section of our docs](https://docs.scaffoldeth.io/quick-start/environment#whats-next) to learn how to:
+Connect MetaMask to the local development network and use one of the available test accounts.
 
-- Edit your smart contracts
-- Edit your deployment scripts
-- Customize your frontend
-- Edit the app config
-- Writing and running tests
-- [Setting up external services and API keys](https://docs.scaffoldeth.io/deploying/deploy-smart-contracts#configuration-of-third-party-services-for-production-grade-apps)
+---
 
-## Documentation
+## Testing
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn all the technical details and guides of Scaffold-ETH 2.
+TaskChain includes automated smart contract tests and manual application testing.
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+Automated tests cover:
 
-## Contributing to Scaffold-ETH 2
+- Task creation and data storage.
+- Task creation event emission.
+- Access control for task status changes.
 
-We welcome contributions to Scaffold-ETH 2!
+The application was also manually tested using two different Ethereum accounts to verify task assignment, status updates, and deletion permissions.
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+---
+
+## Smart Contract
+
+The main smart contract is located at:
+
+`packages/hardhat/contracts/TaskChain.sol`
+
+It provides the following functions:
+
+| Function | Description |
+|---|---|
+| `createTask()` | Creates a new task |
+| `toggleTaskStatus()` | Changes task completion status |
+| `deleteTask()` | Logically deletes a task |
+| `getTasks()` | Returns the list of all tasks |
+
+---
+
+## License
+
+This project was developed as an individual educational project at Ural Federal University (UrFU) as part of the Blockchain Technology Fundamentals course.
+
